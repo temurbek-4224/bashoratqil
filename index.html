@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Qiziqarli, hazilomuz o'lim generatori. Faqat ko'ngilochar maqsadda." />
+  <title>O'lim Generatori 💀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating background particles -->
+  <div class="particles" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-badge">🎭 &nbsp; Hazilomuz Generator</div>
+      <span class="hero-skull" aria-hidden="true">💀</span>
+      <h1 class="hero-title">O'lim<br>Generatori</h1>
+      <p class="hero-subtitle">
+        Tug'ilgan yilingizni kiriting va biz sizning
+        <strong>afsonaviy, hazilomuz va butunlay xayoliy</strong>
+        oxiringizni bashorat qilamiz!
+      </p>
+    </header>
+
+    <!-- ===== INPUT CARD ===== -->
+    <section class="input-card" aria-label="Tug'ilgan yilni kiritish">
+      <label class="input-label" for="birthYear">
+        📅 &nbsp; Tug'ilgan yilingiz
+      </label>
+
+      <div class="input-row">
+        <input
+          type="number"
+          id="birthYear"
+          class="year-input"
+          placeholder="Masalan: 1995"
+          min="1900"
+          max="2025"
+          maxlength="4"
+          inputmode="numeric"
+          autocomplete="off"
+          aria-label="Tug'ilgan yil"
+        />
+        <button id="generateBtn" class="generate-btn" type="button" aria-label="Bashorat qilish">
+          ✨ Bashorat qil!
+        </button>
+      </div>
+
+      <div id="errorMsg" class="error-msg" role="alert" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loadingCard" class="loading-card" aria-live="polite" aria-label="Yuklanyapti">
+      <div class="loading-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p id="loadingText" class="loading-text">Taqdir hisoblanmoqda...</p>
+    </div>
+
+    <!-- ===== RESULT CARD ===== -->
+    <article id="resultCard" class="result-card" aria-label="Natija" aria-live="polite">
+
+      <div class="result-header">
+        <span class="result-header-icon" aria-hidden="true">🔮</span>
+        <span class="result-header-title">Sizning Afsonaviy Taqdringiz</span>
+      </div>
+
+      <div class="result-body">
+
+        <!-- Year badges -->
+        <div class="result-years">
+          <div class="year-badge birth">
+            <span class="year-badge-label">🌱 Tug'ilgan</span>
+            <span class="year-badge-value" id="resBirthYear">—</span>
+          </div>
+
+          <div class="divider-arrow" aria-hidden="true">➜</div>
+
+          <div class="year-badge death">
+            <span class="year-badge-label">💀 O'lim</span>
+            <span class="year-badge-value" id="resDeathYear">—</span>
+          </div>
+
+          <div class="year-badge age">
+            <span class="year-badge-label">⏳ Yosh</span>
+            <span class="year-badge-value" id="resAge">—</span>
+          </div>
+        </div>
+
+        <!-- Scenario -->
+        <div>
+          <p class="result-scenario-label">📖 &nbsp; Ssenariy</p>
+          <blockquote class="result-scenario">
+            <span id="resEmoji" class="result-emoji" aria-hidden="true"></span>
+            <span id="resScenario"></span>
+          </blockquote>
+        </div>
+
+      </div>
+
+      <div class="result-footer">
+        <button id="againBtn" class="again-btn" type="button" aria-label="Yana bir bor bashorat qilish">
+          🎲 &nbsp; Yana bir bor bashorat qil
+        </button>
+      </div>
+
+    </article>
+
+    <!-- ===== STATS STRIP ===== -->
+    <div id="statsStrip" class="stats-strip" aria-label="Statistika" aria-live="polite">
+      <div class="stat-pill">
+        ⏱️ &nbsp; Yashovchi: <strong id="statLived">—</strong>
+      </div>
+      <div class="stat-pill">
+        📅 &nbsp; Asr: <strong id="statCentury">—</strong>
+      </div>
+      <div class="stat-pill">
+        🧬 &nbsp; Avlod: <strong id="statGen">—</strong>
+      </div>
+    </div>
+
+    <!-- ===== DISCLAIMER ===== -->
+    <footer class="disclaimer">
+      <p>
+        😂 &nbsp; Bu faqat ko'ngilochar hazil generatori. Hech qanday haqiqiy bashorat yo'q!
+        Barcha ssenariylar xayoliy va faqat kulgi uchun mo'ljallangan.
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
